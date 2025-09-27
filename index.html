@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Engenharia da Computação — Portfólio</title>
+  <meta name="description" content="Página institucional/portfólio para Engenharia da Computação — projetos, disciplinas e contato." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef6;background:linear-gradient(180deg,#071028 0%, #071028 40%, #071a2c 100%);}
+    .container{max-width:1100px;margin:32px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:grid;place-items:center;color:#021022;font-weight:700;font-size:18px}
+    nav{display:flex;gap:12px;flex-wrap:wrap}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:var(--glass);color:#fff}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:32px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+    h1{margin:0;font-size:34px;line-height:1.05}
+    p.lead{color:var(--muted);margin-top:12px}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{background:var(--accent);color:#012;padding:12px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:600}
+    .btn.alt{background:transparent;color:#cfeff7;border:1px solid rgba(255,255,255,0.06)}
+
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:rgba(255,255,255,0.02);padding:10px 12px;border-radius:10px}
+    .projects{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+
+    /* card project */
+    .proj{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+    .proj h3{margin:0 0 6px 0}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{padding:6px 8px;border-radius:999px;font-size:13px;background:rgba(255,255,255,0.02)}
+
+    /* right column */
+    .card-side{position:relative}
+    .card-side .preview{height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#02111a,#062230);display:flex;align-items:center;justify-content:center;color:#8fdff0}
+    .card-side ul{margin:12px 0 0 0;padding:0;list-style:none}
+    .card-side li{color:var(--muted);padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+
+    /* projects grid */
+    section.research{margin-top:38px}
+    .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+    footer{margin-top:40px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:space-between}
+
+    /* responsive */
+    @media (max-width:960px){.hero{grid-template-columns:1fr}.card-side{order:2}.container{padding:16px}}
+
+    /* small UI extras */
+    .search{background:rgba(255,255,255,0.02);padding:8px;border-radius:10px;display:flex;align-items:center;gap:8px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:600}
+
+    /* simple modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6)}
+    .modal.show{display:flex}
+    .modal .inner{background:#021426;padding:18px;border-radius:12px;max-width:640px;width:92%}
+
+    /* animations */
+    .fade-up{transform:translateY(6px);opacity:0;animation:fadeUp .6s forwards}
+    @keyframes fadeUp{to{transform:none;opacity:1}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">CRR</div>
+        <div>
+          <div style="font-weight:700">Engenharia da Computação</div>
+          <div style="font-size:12px;color:var(--muted)">Portfólio • Projetos • Disciplinas</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projetos">Projetos</a>
+        <a href="#disciplinas">Disciplinas</a>
+        <a href="#contato">Contato</a>
+        <a href="#" id="btn-resume">Baixar CV</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="hero-card fade-up">
+        <h1>Projetos práticos e recursos para Engenharia da Computação</h1>
+        <p class="lead">Exemplos de projetos, códigos, confiança em sistemas embarcados, redes, arquitetura de computadores e algoritmos aplicados.</p>
+        <div class="cta">
+          <button class="btn" id="open-contact">Entrar em contato</button>
+          <button class="btn alt" id="btn-explore">Ver projetos</button>
+        </div>
+
+        <div class="stats" aria-hidden>
+          <div class="stat"><div style="font-weight:700">24</div><div style="font-size:12px;color:var(--muted)">Projetos</div></div>
+          <div class="stat"><div style="font-weight:700">8</div><div style="font-size:12px;color:var(--muted)">Disciplinas</div></div>
+          <div class="stat"><div style="font-weight:700">5</div><div style="font-size:12px;color:var(--muted)">Linguagens</div></div>
+        </div>
+
+        <div class="projects" id="projetos">
+          <article class="proj">
+            <h3>Monitoramento de Processo (IoT)</h3>
+            <p class="lead">Plataforma com ESP32, Node-RED e dashboard web para telemetria em tempo real.</p>
+            <div class="tags"><span class="tag">ESP32</span><span class="tag">Node-RED</span><span class="tag">WebSocket</span></div>
+          </article>
+
+          <article class="proj">
+            <h3>Simulador de Pipeline</h3>
+            <p class="lead">Visualizador de execução de instruções e hazards em pipelines RISC.</p>
+            <div class="tags"><span class="tag">C/C++</span><span class="tag">Visualização</span></div>
+          </article>
+
+          <article class="proj">
+            <h3>Compilador Mini</h3>
+            <p class="lead">Front-end de compilador com análise léxica e sintática para linguagem didática.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">ANTLR</span></div>
+          </article>
+        </div>
+
+      </div>
+
+      <aside class="card-side hero-card">
+        <div class="preview">
+          <div style="text-align:center">
+            <div style="font-weight:700;font-size:18px">Demonstração</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:8px">Gráficos ao vivo • Logs • Telemetria</div>
+          </div>
+        </div>
+
+        <ul>
+          <li>Especialidade: Sistemas Embarcados</li>
+          <li>Ferramentas: Git · Docker · VS Code</li>
+          <li>Contato rápido: <span class="pill">clovis@example.com</span></li>
+        </ul>
+      </aside>
+    </main>
+
+    <section class="research">
+      <div class="grid-two">
+        <div class="hero-card">
+          <h2 id="disciplinas">Disciplinas & Conteúdos</h2>
+          <p class="lead">Resumo das principais disciplinas com links e exemplos práticos.</p>
+          <ol>
+            <li>Arquitetura de Computadores — projetos de pipeline, cache e memória.</li>
+            <li>Sistemas Embarcados — comunicação serial, sensores e RTOS.</li>
+            <li>Redes — roteamento, sockets e prot. IoT.</li>
+            <li>Sistemas Operacionais — escalonamento, threads e sincronização.</li>
+          </ol>
+        </div>
+        <div class="hero-card">
+          <h2>Projetos recentes</h2>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+            <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)">Projeto: Robô seguidor de linha — descrição curta.</div>
+            <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)">Projeto: Gateway MQTT para sensores industriais.</div>
+            <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)">Projeto: Otimização de compilador para loop unrolling.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contato">
+      <div>
+        <strong>Quer conversar sobre um projeto?</strong>
+        <div style="color:var(--muted);font-size:13px">Envie um e-mail ou abra um tópico no GitHub.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="btn" id="btn-email">Enviar e-mail</button>
+        <a class="pill" href="#">GitHub</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal-contact" role="dialog" aria-hidden="true">
+    <div class="inner">
+      <h3>Contato rápido</h3>
+      <p style="color:var(--muted)">Preencha abaixo para enviar uma mensagem (demo local).</p>
+      <form id="contact-form">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <input type="text" name="name" placeholder="Seu nome" required style="padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:#e6eef6" />
+          <input type="email" name="email" placeholder="Seu e-mail" required style="padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:#e6eef6" />
+          <textarea name="message" placeholder="Mensagem" rows="4" style="padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:#e6eef6"></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="button" class="btn alt" id="close-modal">Fechar</button>
+            <button class="btn" type="submit">Enviar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Basic interactivity
+    const modal = document.getElementById('modal-contact')
+    document.getElementById('open-contact').addEventListener('click', ()=>{modal.classList.add('show');modal.setAttribute('aria-hidden','false')})
+    document.getElementById('close-modal').addEventListener('click', ()=>{modal.classList.remove('show');modal.setAttribute('aria-hidden','true')})
+    document.getElementById('btn-email').addEventListener('click', ()=>{modal.classList.add('show');modal.setAttribute('aria-hidden','false')})
+
+    document.getElementById('btn-explore').addEventListener('click', ()=>{location.hash = '#projetos'})
+
+    // Demo: criar e baixar um CV simples (arquivo .txt) quando o usuário clica
+    document.getElementById('btn-resume').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const content = `Curriculum Vitae - Engenheiro de Computação\nNome: Clovis\nResumo: Engenheiro de software com experiência em sistemas embarcados, redes e desenvolvimento web.\nProjetos: Monitoramento IoT, Simulador de Pipeline, Compilador Mini\nContato: clovis@example.com`;
+      const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'CV_Engenharia_Computacao.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    })
+
+    // Simples armazenamento local de contato (demo)
+    document.getElementById('contact-form').addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      const data = new FormData(ev.target);
+      const obj = Object.fromEntries(data.entries());
+      // armazenar localmente e mostrar agradecimento
+      localStorage.setItem('ec_contact', JSON.stringify(obj));
+      alert('Mensagem salva localmente — demo. Obrigado, ' + obj.name + '!');
+      modal.classList.remove('show');
+    })
+
+    // Pequena melhoria: detecta preferência de animação reduzida
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(prefersReduced.matches){document.querySelectorAll('.fade-up').forEach(n=>n.style.animation='none')}
+  </script>
+</body>
+</html>
